@@ -18,10 +18,10 @@ All notable changes to this project are listed here. The format follows
   release), issue forms, Dependabot, community files and the shared `AGENTS.md`
   block; the documentation audit (manifest 2027-q2); `SCOPE.md`, `CONTRIBUTING.md`,
   `RELEASING.md`, `CITATION.cff`, this changelog and README badges; ruff and mypy
-  settings, a `dev` extra, docstring coverage, doctests and a link check (#PR).
+  settings, a `dev` extra, docstring coverage, doctests and a link check (#6).
 
 ### Changed
 
 - `__version__` in `rotor_dynamics` is the one home of the version;
-  `pyproject.toml` reads it. The `test` extra is now `dev` (#PR).
-- Public text names no private repository (#PR).
+  `pyproject.toml` reads it. The `test` extra is now `dev` (#6).
+- Public text names no private repository (#6).
