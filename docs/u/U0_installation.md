@@ -11,6 +11,6 @@ For development, with the tests and the documentation tools:
 ```bash
 git clone https://github.com/samhughes-fea/rotor-dynamics
 cd rotor-dynamics
-pip install -e ".[test,docs]"
+pip install -e ".[dev,docs]"
 pytest -q
 ```

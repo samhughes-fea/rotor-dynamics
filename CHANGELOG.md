@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to this project are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- `assemble_rotor`: a rotor from blade modal models, a hub and shaft and the rotor
+  speed, with the assembled frequencies, blade-mode participation and the modal
+  response to an aerodynamic load series (#3).
+- The U and D manual, published to GitHub Pages (#4).
+- The MIT licence, named in the PEP 639 form (#5).
+- The shared development standard: rotor-dynamics is a tool in layer 7 of the
+  suite. Synced workflows (PR title and authorship, labels, the shared tests, CodeQL,
+  release), issue forms, Dependabot, community files and the shared `AGENTS.md`
+  block; the documentation audit (manifest 2027-q2); `SCOPE.md`, `CONTRIBUTING.md`,
+  `RELEASING.md`, `CITATION.cff`, this changelog and README badges; ruff and mypy
+  settings, a `dev` extra, docstring coverage, doctests and a link check (#PR).
+
+### Changed
+
+- `__version__` in `rotor_dynamics` is the one home of the version;
+  `pyproject.toml` reads it. The `test` extra is now `dev` (#PR).
+- Public text names no private repository (#PR).

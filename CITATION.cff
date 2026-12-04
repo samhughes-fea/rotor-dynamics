@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "rotor-dynamics: rotor assembly from blade modal models"
+type: software
+authors:
+  - family-names: Hughes
+    given-names: Sam
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/samhughes-fea/rotor-dynamics"
+url: "https://samhughes-fea.github.io/rotor-dynamics/"
+abstract: >-
+  Assembles a rotor from blade modal models, a hub and shaft, the rotor speed and
+  an aerodynamic load series: the assembled frequencies, the participation of each
+  blade mode in each rotor mode, and the modal response to the loads.
+keywords:
+  - rotor dynamics
+  - modal analysis
+  - wind turbine
+  - tidal turbine

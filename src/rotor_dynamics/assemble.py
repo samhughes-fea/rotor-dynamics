@@ -226,6 +226,17 @@ def assemble_rotor(
     RotorResult
         Ascending assembled frequencies, the participation of each blade mode
         in each rotor mode, and the modal response when ``loads`` is given.
+
+    Examples
+    --------
+    Two identical blades with two modes each give each frequency twice:
+
+    >>> import numpy as np
+    >>> blade = BladeModalModel([1.0, 3.0], np.eye(2), [1.0, 1.0])
+    >>> hub = HubShaft(hub_mass_kg=100.0, hub_inertia_kg_m2=50.0, shaft_stiffness_nm_per_rad=1e6)
+    >>> result = assemble_rotor([blade, blade], hub, rotor_speed_rad_s=1.0)
+    >>> result.frequencies_hz.tolist()
+    [1.0, 1.0, 3.0, 3.0]
     """
     with stage("rotor_dynamics", "rotor_assembly") as rec:
         result = _assemble_rotor(blades, hub_shaft, rotor_speed_rad_s, loads)
