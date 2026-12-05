@@ -33,6 +33,12 @@ for each rule, is in the [development guidelines](https://github.com/samhughes-f
 13. **Commit as the owner.** Set git's author to the repository owner and add no
     co-author trailer, session link or generated-by line
     ([commits](https://github.com/samhughes-fea/repository-guidelines/blob/main/standards/commits.md#authorship)).
+14. **Log a bug when you find it.** Before fixing a defect, add its entry to the
+    D manual's bug log: next ID, status **Open**, symptom, evidence, issue. The
+    fixing pull request carries the `bug` label, adds a test that fails before
+    the fix, and moves the entry to **Fixed** with its verification and PR; the
+    `conventional / bug-log` check fails a `bug` pull request that leaves the
+    bug log unchanged ([documentation](https://github.com/samhughes-fea/repository-guidelines/blob/main/standards/documentation.md#bug-and-feature-logs)).
 <!-- guidelines:end -->
 
 Read this before changing the repository. It applies to people and to coding
@@ -43,13 +49,13 @@ agents alike. [SCOPE.md](SCOPE.md) says what belongs here;
 
 These are this repository's own rules, numbered on from the shared ones above.
 
-14. **Assemble, do not solve blades.** Blade frequencies and mode shapes are
+15. **Assemble, do not solve blades.** Blade frequencies and mode shapes are
     inputs. Centrifugal stiffening and the blade eigenproblem stay in the tool that
     produced the modes (1d-fem, later shell-fem); this package never solves a
     blade or builds a section.
-15. **Plain arrays in.** Blade modes and aerodynamic loads arrive as arrays of the
+16. **Plain arrays in.** Blade modes and aerodynamic loads arrive as arrays of the
     shapes in [U1](docs/u/U1_contract.md), so rotor-dynamics imports no other tool
     of the suite. A change that needs one is a layer change, made first in the
     guidelines' `repos.yml`.
-16. **One stage per call.** Each public call reports one stage through
+17. **One stage per call.** Each public call reports one stage through
     `stage_log`; a new public entry point names its stage.
