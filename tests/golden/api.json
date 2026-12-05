@@ -1,0 +1,26 @@
+{
+ "rotor_dynamics.AerodynamicLoadSeries": {
+  "kind": "class",
+  "members": {},
+  "signature": "(time_s: 'np.ndarray', loads: 'np.ndarray') -> None"
+ },
+ "rotor_dynamics.BladeModalModel": {
+  "kind": "class",
+  "members": {},
+  "signature": "(frequencies_hz: 'np.ndarray', mode_shapes: 'np.ndarray', mass: 'np.ndarray') -> None"
+ },
+ "rotor_dynamics.HubShaft": {
+  "kind": "class",
+  "members": {},
+  "signature": "(hub_mass_kg: 'float', hub_inertia_kg_m2: 'float', shaft_stiffness_nm_per_rad: 'float', azimuth_rad: 'np.ndarray | None' = None) -> None"
+ },
+ "rotor_dynamics.RotorResult": {
+  "kind": "class",
+  "members": {},
+  "signature": "(frequencies_hz: 'np.ndarray', modal_response: 'np.ndarray | None', rotor_speed_rad_s: 'float', participation: 'np.ndarray') -> None"
+ },
+ "rotor_dynamics.assemble_rotor": {
+  "kind": "function",
+  "signature": "(blades: 'list[BladeModalModel] | tuple[BladeModalModel, ...]', hub_shaft: 'HubShaft', rotor_speed_rad_s: 'float', loads: 'AerodynamicLoadSeries | None' = None) -> 'RotorResult'"
+ }
+}
