@@ -6,6 +6,8 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-05
+
 ### Added
 
 - The R and V manuals: R0 notation and bibliography, R1 rotor assembly in blade modal
@@ -35,3 +37,7 @@ All notable changes to this project are listed here. The format follows
 - `__version__` in `rotor_dynamics` is the one home of the version;
   `pyproject.toml` reads it. The `test` extra is now `dev` (#6).
 - Public text names no private repository (#6).
+
+### Documentation
+
+- `ARCHITECTURE.md` at the root draws the modules, the data flow from blade modes to the assembled rotor and the import rules, as the guidelines' architecture standard asks; D2 includes it. U3 says what is public and holds the "Currently deprecated" table (none at present). The docs build renders Mermaid diagrams (`sphinxcontrib-mermaid` in the docs extra) (#15).
