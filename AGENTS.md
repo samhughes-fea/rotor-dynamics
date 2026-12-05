@@ -39,6 +39,12 @@ for each rule, is in the [development guidelines](https://github.com/samhughes-f
     the fix, and moves the entry to **Fixed** with its verification and PR; the
     `conventional / bug-log` check fails a `bug` pull request that leaves the
     bug log unchanged ([documentation](https://github.com/samhughes-fea/repository-guidelines/blob/main/standards/documentation.md#bug-and-feature-logs)).
+15. **Open an issue first.** Every pull request answers an issue: open it (with
+    the issue form) before the work if none exists, and put `Closes #N`, or
+    `Refs #N` for part of the work, in the pull request body. The
+    `conventional / issue` check fails a body that links no issue; only
+    Dependabot's and the sync's pull requests are exempt
+    ([workflow](https://github.com/samhughes-fea/repository-guidelines/blob/main/standards/workflow.md#1-issue)).
 <!-- guidelines:end -->
 
 Read this before changing the repository. It applies to people and to coding
@@ -49,13 +55,13 @@ agents alike. [SCOPE.md](SCOPE.md) says what belongs here;
 
 These are this repository's own rules, numbered on from the shared ones above.
 
-15. **Assemble, do not solve blades.** Blade frequencies and mode shapes are
+16. **Assemble, do not solve blades.** Blade frequencies and mode shapes are
     inputs. Centrifugal stiffening and the blade eigenproblem stay in the tool that
     produced the modes (1d-fem, later shell-fem); this package never solves a
     blade or builds a section.
-16. **Plain arrays in.** Blade modes and aerodynamic loads arrive as arrays of the
+17. **Plain arrays in.** Blade modes and aerodynamic loads arrive as arrays of the
     shapes in [U1](docs/u/U1_contract.md), so rotor-dynamics imports no other tool
     of the suite. A change that needs one is a layer change, made first in the
     guidelines' `repos.yml`.
-17. **One stage per call.** Each public call reports one stage through
+18. **One stage per call.** Each public call reports one stage through
     `stage_log`; a new public entry point names its stage.
