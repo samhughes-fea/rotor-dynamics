@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "finding_id": "doc-0001",
+  "module": "src/rotor_dynamics/assemble.py",
+  "domain": "documentation",
+  "subclass": "doc_stale",
+  "detected_by": "detector:coverage@0.5.0",
+  "evidence": {
+    "graph_evidence": {
+      "query": "unmapped()",
+      "result": {
+        "undocumented": [
+          "rotor_dynamics.assemble.HubShaft"
+        ],
+        "coverage": 0.25,
+        "threshold": 1
+      },
+      "extractor": "python-symbols@0.1.0",
+      "authoritative": true
+    }
+  },
+  "context_acquired": {
+    "query": "graphify(scope=src/rotor_dynamics/assemble.py, max_tokens=8000)",
+    "bundle_hash": "sha256:cf3c5b682fae996779b3ee2045a48172e55b170f209a0138e45b521196d2e8fd",
+    "tokens": 1620,
+    "summary_source": "name_only"
+  },
+  "proposed_resolution": "doc_fix",
+  "status": "open",
+  "severity": "low"
+}
