@@ -6,6 +6,8 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-05
+
 ### Added
 
 - `tests/test_import_boundary.py`: the package imports no other tool and nothing but NumPy and the standard library, and its modules import down-only layers (#14).
