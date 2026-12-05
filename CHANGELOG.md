@@ -8,6 +8,7 @@ All notable changes to this project are listed here. The format follows
 
 ### Added
 
+- The D manual has a bug log, D6, as the shared standard asks (#11).
 - `assemble_rotor`: a rotor from blade modal models, a hub and shaft and the rotor
   speed, with the assembled frequencies, blade-mode participation and the modal
   response to an aerodynamic load series (#3).
