@@ -116,3 +116,43 @@ def test_unequal_mode_counts_pad_participation() -> None:
     expected[1, 0, 0] = 1.0
     expected[2, 1, 1] = 1.0
     np.testing.assert_array_equal(result.participation, expected)
+
+
+def test_one_sample_load_projects_onto_mass_matrix_modes() -> None:
+    """q_j = phi_j^T f / (m_j omega_j^2) with m_j = phi_j^T M phi_j (R1.3, R2.1)."""
+    shapes = np.array([[1.0, 3.0], [1.0, -2.0]])  # mass-orthogonal under diag(2, 3)
+    mass_matrix = np.diag([2.0, 3.0])
+    frequencies = np.array([0.7, 1.9])
+    blade = BladeModalModel(frequencies_hz=frequencies, mode_shapes=shapes, mass=mass_matrix)
+    force = np.array([5.0, -2.0])
+    loads = AerodynamicLoadSeries(time_s=[0.0], loads=[[force]])
+
+    result = assemble_rotor((blade,), _hub(), rotor_speed_rad_s=0.0, loads=loads)
+
+    modal_mass = np.array([5.0, 30.0])
+    expected = shapes.T @ force / (modal_mass * (_TWO_PI * frequencies) ** 2)
+    np.testing.assert_allclose(result.modal_response[0, 0], expected, rtol=1e-12, atol=0.0)
+
+
+def test_step_load_follows_the_discrete_closed_form() -> None:
+    """Average acceleration is a rotation by 2 atan(omega dt / 2) per step (R2.7).
+
+    A constant load from rest gives q_n = (F/k)(1 - cos(n theta)) to rounding, and
+    the error against the exact (F/k)(1 - cos(omega t)) stays within the period
+    elongation (R2.8).
+    """
+    mass, frequency_hz, force, dt, n_steps = 2.0, 0.5, 4.0, 0.05, 401
+    blade = _oscillator(frequency_hz, mass=mass)
+    time = dt * np.arange(n_steps)
+    loads = AerodynamicLoadSeries(time_s=time, loads=np.full((n_steps, 1, 1), force))
+
+    q = assemble_rotor((blade,), _hub(), rotor_speed_rad_s=0.0, loads=loads).modal_response[:, 0, 0]
+
+    omega = _TWO_PI * frequency_hz
+    static = force / (mass * omega**2)
+    theta = 2.0 * np.arctan(0.5 * omega * dt)
+    np.testing.assert_allclose(q, static * (1.0 - np.cos(theta * np.arange(n_steps))), rtol=0.0, atol=1e-10 * static)
+    exact = static * (1.0 - np.cos(omega * time))
+    bound = static * (omega - theta / dt) * time
+    assert np.all(np.abs(q - exact) <= bound + 1e-12 * static)
+    assert abs((omega - theta / dt) / omega - (omega * dt) ** 2 / 12.0) < (omega * dt) ** 4 / 40.0
