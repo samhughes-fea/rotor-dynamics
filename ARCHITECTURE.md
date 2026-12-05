@@ -48,7 +48,8 @@ The package's `__init__.py` re-exports every public name (its `__all__`); import
   rotor-dynamics.
 - `src/` needs NumPy and the standard library only. Across the suite it imports no
   tool: blade modes and loads come in as plain arrays, so the structural and
-  aerodynamic tools stay below it without being imported. No test checks this yet.
+  aerodynamic tools stay below it without being imported. `tests/test_import_boundary.py`
+  checks this and the inner layers, `stage_log` (0) < `assemble` (1).
 - Blade modes are an input, never computed here; the blade eigenproblem belongs to
   the structural tools named in the scope.
 
