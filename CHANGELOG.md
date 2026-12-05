@@ -22,6 +22,7 @@ All notable changes to this project are listed here. The format follows
 
 ### Changed
 
+- Shared standard re-pinned: AGENTS rule 14 (log a bug when you find it) and the `conventional / bug-log` check; this repository's own rules now number from 15 (#12).
 - `__version__` in `rotor_dynamics` is the one home of the version;
   `pyproject.toml` reads it. The `test` extra is now `dev` (#6).
 - Public text names no private repository (#6).
